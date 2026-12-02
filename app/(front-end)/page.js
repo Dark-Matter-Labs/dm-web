@@ -1,4 +1,5 @@
 import { getUnits } from '@/sanity/lib/units';
+import { getTeamPlaces } from '@/sanity/lib/team';
 import Homepage from '@/components/home/Homepage';
 import ScrollDepth from '@/components/ScrollDepth';
 
@@ -8,13 +9,12 @@ import ScrollDepth from '@/components/ScrollDepth';
  * component.
  */
 export default async function Page() {
-  const units = await getUnits();
+  const [units, team] = await Promise.all([getUnits(), getTeamPlaces()]);
   return (
     <>
-      <Homepage units={units} />
-      {/* Reports scroll depth to Simple Analytics. The homepage carries
-          ~1,700 words before anything clickable and nothing currently
-          measures whether visitors reach it. */}
+      <Homepage units={units} team={team} />
+      {/* Reports scroll depth to Simple Analytics, so we can see whether
+          visitors reach the Matrix and what comes after it. */}
       <ScrollDepth prefix="home" />
     </>
   );
