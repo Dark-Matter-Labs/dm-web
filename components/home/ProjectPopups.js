@@ -4,14 +4,14 @@ import { INITIATIVES } from './matrix-layout';
 /**
  * Popups for the Matrix projects added in matrix-layout.js with a
  * `description`. The description is written there; title, image and links
- * come from the project's feed item when it has a `slug`. Only the open
+ * come from the project's feed item when it has a `slug` or `feedId`. Only the open
  * popup is rendered.
  */
 export default function ProjectPopups({ projects, openPopup, closePopup }) {
   const cell = INITIATIVES.find((i) => i.description && i.popup === openPopup);
   if (!cell) return null;
 
-  const feed = cell.slug ? projects?.[cell.slug] : null;
+  const feed = projects?.[cell.slug ?? cell.feedId];
 
   return (
     <Popup

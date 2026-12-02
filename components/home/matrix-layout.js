@@ -247,12 +247,29 @@ export const INITIATIVES = [
     hoverAny: ['RC', 'PB'],
     sets: { lab: 'PB', arc: 'RC' },
   },
+  {
+    // The feed already holds UBNI as a video card with no slug, so it is
+    // matched by document id (`feedId`) for its image and video link.
+    // Placed by Notion: Cities (associated lab) x Resilient Food Systems.
+    lab: 'CS',
+    arc: 'RF',
+    popup: 'UBNI',
+    feedId: '4a1338fc-e393-4de1-8fd6-1f37707dc76b',
+    description:
+      'Universal Basic Nutrient Income looks at how demand for food could drive better health and soil regeneration at scale. In its third policy lab we are modelling and piloting a local currency in Unnaryd, Sweden, starting with how food moves through the area.',
+    variant: 'lab-arc',
+    title: 'UBNI',
+    labels: { arc: 'RF', lab: 'CS' },
+    activeAll: ['RF', 'CS'],
+    hoverAny: ['RF', 'CS'],
+    sets: { lab: 'CS', arc: 'RF' },
+  },
 ];
 
-/** Feed slugs whose popups are read from Sanity. */
-export const MATRIX_PROJECT_SLUGS = INITIATIVES.filter((i) => i.slug).map(
-  (i) => i.slug,
-);
+/** Feed items whose popups read from Sanity, by slug or, failing that, id. */
+export const MATRIX_FEED_KEYS = INITIATIVES.map(
+  (i) => i.slug ?? i.feedId,
+).filter(Boolean);
 
 /** Fast lookup for "is there a project at this intersection?". */
 export const INITIATIVE_AT = Object.fromEntries(

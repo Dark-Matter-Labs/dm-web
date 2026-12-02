@@ -1,7 +1,7 @@
 import { getUnits } from '@/sanity/lib/units';
 import { getTeamPlaces } from '@/sanity/lib/team';
 import { getMatrixProjects } from '@/sanity/lib/matrix-projects';
-import { MATRIX_PROJECT_SLUGS } from '@/components/home/matrix-layout';
+import { MATRIX_FEED_KEYS } from '@/components/home/matrix-layout';
 import Homepage from '@/components/home/Homepage';
 import ScrollDepth from '@/components/ScrollDepth';
 
@@ -14,7 +14,7 @@ export default async function Page() {
   const [units, team, projects] = await Promise.all([
     getUnits(),
     getTeamPlaces(),
-    getMatrixProjects(MATRIX_PROJECT_SLUGS),
+    getMatrixProjects(MATRIX_FEED_KEYS),
   ]);
   return (
     <>
