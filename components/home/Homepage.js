@@ -20,6 +20,7 @@ import HomeOutro from '@/components/home/HomeOutro';
 import MatrixGrid from '@/components/home/MatrixGrid';
 import { ArcColumn, StudioRow } from '@/components/home/UnitTiles';
 import UnitPopups from '@/components/home/UnitPopups';
+import ProjectPopups from '@/components/home/ProjectPopups';
 
 import labsOverlay from '@/images/labs.svg';
 import arcsOverlay from '@/images/arcs.svg';
@@ -51,7 +52,7 @@ function classNames(...classes) {
 // Frozen empty array so the initial active-set keeps a stable identity.
 const EMPTY_ACTIVE = [];
 
-export default function Homepage({ units, team }) {
+export default function Homepage({ units, team, projects }) {
   // Codes of the units currently lit up. Replaces 21 separate booleans;
   // some cells activate two or three at once, so the setters below compose
   // through functional updates rather than overwriting each other.
@@ -979,6 +980,11 @@ export default function Homepage({ units, team }) {
   return (
     <div>
       <UnitPopups units={units} openPopup={openPopup} closePopup={closePopup} />
+      <ProjectPopups
+        projects={projects}
+        openPopup={openPopup}
+        closePopup={closePopup}
+      />
 
       <Popup
         type="project"

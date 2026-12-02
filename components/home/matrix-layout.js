@@ -169,7 +169,65 @@ export const INITIATIVES = [
     hoverAny: ['X0', 'RI'],
     sets: { lab: 'RI', arc: 'X0' },
   },
+
+  // Added December 2026 so the middle of the Matrix shows current work.
+  // Each is a published feed project placed where Notion's project directory
+  // (Core or Associated Lab, Mission/Arc) or its own Sanity tags put it.
+  // Their popups read title, subtitle and image from that feed item, by `slug`.
+  {
+    lab: 'SD',
+    arc: 'NZC',
+    popup: 'GT',
+    slug: 'governing-together',
+    variant: 'lab-arc',
+    title: 'Governing Together',
+    labels: { arc: 'NZC', lab: 'SD' },
+    activeAll: ['NZC', 'SD'],
+    hoverAny: ['NZC', 'SD'],
+    sets: { lab: 'SD', arc: 'NZC' },
+  },
+  {
+    lab: 'CS',
+    arc: 'BE',
+    popup: 'BFF',
+    slug: 'bioregional-financing-facilities',
+    variant: 'lab-arc',
+    title: 'Bioregional Financing',
+    labels: { arc: 'BE', lab: 'CS' },
+    activeAll: ['BE', 'CS'],
+    hoverAny: ['BE', 'CS'],
+    sets: { lab: 'CS', arc: 'BE' },
+  },
+  {
+    lab: 'BR',
+    arc: 'NF',
+    popup: 'M2M',
+    slug: 'many-to-many-system',
+    variant: 'lab-arc',
+    title: 'Many-to-Many',
+    labels: { arc: 'NF', lab: 'BR' },
+    activeAll: ['NF', 'BR'],
+    hoverAny: ['NF', 'BR'],
+    sets: { lab: 'BR', arc: 'NF' },
+  },
+  {
+    lab: 'RI',
+    arc: 'NI',
+    popup: 'ND',
+    slug: 'nature-demo',
+    variant: 'lab-arc',
+    title: 'Nature Demo',
+    labels: { arc: 'NI', lab: 'RI' },
+    activeAll: ['NI', 'RI'],
+    hoverAny: ['NI', 'RI'],
+    sets: { lab: 'RI', arc: 'NI' },
+  },
 ];
+
+/** Feed slugs whose popups are read from Sanity. */
+export const MATRIX_PROJECT_SLUGS = INITIATIVES.filter((i) => i.slug).map(
+  (i) => i.slug,
+);
 
 /** Fast lookup for "is there a project at this intersection?". */
 export const INITIATIVE_AT = Object.fromEntries(

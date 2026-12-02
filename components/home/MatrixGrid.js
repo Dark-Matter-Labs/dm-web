@@ -15,7 +15,7 @@ const CELL_COMPONENT = {
  * The 8 lab columns of the Matrix, each holding 9 cells — one per arc.
  *
  * Replaces ~1,530 lines of hand-written JSX. Unit names and codes come from
- * Sanity via `units`; the grid order and the ten intersections come from
+ * Sanity via `units`; the grid order and the project intersections come from
  * `matrix-layout.js`.
  */
 export default function MatrixGrid({
