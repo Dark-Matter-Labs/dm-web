@@ -171,14 +171,17 @@ export const INITIATIVES = [
   },
 
   // Added December 2026 so the middle of the Matrix shows current work.
-  // Each is a published feed project placed where Notion's project directory
-  // (Core or Associated Lab, Mission/Arc) or its own Sanity tags put it.
-  // Their popups read title, subtitle and image from that feed item, by `slug`.
+  // Each sits where Notion's project directory (Core or Associated Lab,
+  // Mission/Arc) or its own Sanity tags put it. ProjectPopups shows the
+  // `description` written here, checked against the project's own published
+  // text; with a `slug`, title, image and links come from that feed item.
   {
     lab: 'SD',
     arc: 'NZC',
     popup: 'GT',
     slug: 'governing-together',
+    description:
+      'Governing Together treats governance as something built with and for relationships. It looks at how people can design, decide, and act together across divides in everyday politics.',
     variant: 'lab-arc',
     title: 'Governing Together',
     labels: { arc: 'NZC', lab: 'SD' },
@@ -191,6 +194,8 @@ export const INITIATIVES = [
     arc: 'BE',
     popup: 'BFF',
     slug: 'bioregional-financing-facilities',
+    description:
+      'Bioregional Financing Facilities route money for nature through the bioregion it is meant to serve, so decisions about where it goes sit closer to that place. Each one builds a portfolio of projects aimed at changing the wider system. We are testing the approach with partners in Tayside and the Findhorn watershed in Scotland.',
     variant: 'lab-arc',
     title: 'Bioregional Financing',
     labels: { arc: 'BE', lab: 'CS' },
@@ -203,6 +208,8 @@ export const INITIATIVES = [
     arc: 'NF',
     popup: 'M2M',
     slug: 'many-to-many-system',
+    description:
+      'Complex problems need many groups working together: public, private, and civic, with future generations and the natural world in mind. The Many-to-Many System works on the governance, legal, and learning structures these collaborations need, so money, knowledge, and relationships can move between partners more freely.',
     variant: 'lab-arc',
     title: 'Many-to-Many',
     labels: { arc: 'NF', lab: 'BR' },
@@ -215,12 +222,30 @@ export const INITIATIVES = [
     arc: 'NI',
     popup: 'ND',
     slug: 'nature-demo',
+    description:
+      'Nature Demo is an EU-funded consortium of 20 partners showing how nature-based solutions can make infrastructure more resilient to climate change. We support it with expertise in green finance and governance.',
     variant: 'lab-arc',
     title: 'Nature Demo',
     labels: { arc: 'NI', lab: 'RI' },
     activeAll: ['NI', 'RI'],
     hoverAny: ['NI', 'RI'],
     sets: { lab: 'RI', arc: 'NI' },
+  },
+  {
+    // No feed item yet, so no image or links. The wording is deliberately
+    // general: it describes Indigenous-led work and needs the project
+    // holder's agreement before it goes live.
+    lab: 'PB',
+    arc: 'RC',
+    popup: 'FH',
+    description:
+      'In Halifax, Nova Scotia, we are working with an Indigenous-led community centre as it designs how decisions about its land are made, building on the governance it already practises. The work will lead to a proposed governance framework, and to learning we will share with the community’s agreement.',
+    variant: 'lab-arc',
+    title: 'Freeland Halifax',
+    labels: { arc: 'RC', lab: 'PB' },
+    activeAll: ['RC', 'PB'],
+    hoverAny: ['RC', 'PB'],
+    sets: { lab: 'PB', arc: 'RC' },
   },
 ];
 

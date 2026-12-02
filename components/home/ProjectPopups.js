@@ -2,25 +2,28 @@ import Popup from '@/components/Popup';
 import { INITIATIVES } from './matrix-layout';
 
 /**
- * Popups for the Matrix projects whose content lives in the feed (the ones
- * with a `slug` in matrix-layout.js). Only the open one is rendered.
+ * Popups for the Matrix projects added in matrix-layout.js with a
+ * `description`. The description is written there; title, image and links
+ * come from the project's feed item when it has a `slug`. Only the open
+ * popup is rendered.
  */
 export default function ProjectPopups({ projects, openPopup, closePopup }) {
-  const cell = INITIATIVES.find((i) => i.slug && i.popup === openPopup);
-  const project = cell ? projects?.[cell.slug] : null;
-  if (!project) return null;
+  const cell = INITIATIVES.find((i) => i.description && i.popup === openPopup);
+  if (!cell) return null;
+
+  const feed = cell.slug ? projects?.[cell.slug] : null;
 
   return (
     <Popup
       type="project"
-      title={project.title}
-      image={project.image}
-      links={[{ linkText: 'Read more', linkUrl: project.href }]}
+      title={feed?.title ?? cell.title}
+      image={feed?.image}
+      links={feed?.links}
       openState
       setOpen={closePopup}
       content={
         <p className="font-SaansRegular text-base text-[#C6C6C6]">
-          {project.subtitle}
+          {cell.description}
         </p>
       }
     />

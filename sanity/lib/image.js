@@ -18,7 +18,8 @@ const imageBuilder = createImageUrlBuilder({
  * properly here.
  *
  * @param {Object|string} source - Sanity image source
- * @param {Object} [options] - width / height / quality
+ * @param {Object} [options] - width / height / quality, and `fit` (default
+ *   'max'; pass 'crop' with width and height for an exact, hotspot-aware crop)
  * @returns {string|null}
  */
 export const urlForImage = (source, options = {}) => {
@@ -27,7 +28,7 @@ export const urlForImage = (source, options = {}) => {
   let builder = imageBuilder?.image(source);
   if (!builder) return null;
 
-  builder = builder.auto('format').fit('max');
+  builder = builder.auto('format').fit(options.fit ?? 'max');
 
   if (options.width) builder = builder.width(options.width);
   if (options.height) builder = builder.height(options.height);
