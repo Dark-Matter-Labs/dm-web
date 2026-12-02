@@ -54,10 +54,10 @@ function WorkRow({ place, title, body, href, external }) {
       <p className="pb-3 font-SaansMed text-base text-label uppercase">
         {place}
       </p>
-      <h3 className="pb-3 heading-4xl text-grey-1 group-hover:opacity-80">
-        {title} {external ? '↗' : '→'}
+      <h3 className="pb-3 heading-4xl text-balance text-grey-1 group-hover:opacity-80">
+        {title}&nbsp;{external ? '↗' : '→'}
       </h3>
-      <p className="max-w-xl p-xl-regular text-grey-3">{body}</p>
+      <p className="max-w-xl p-xl-regular text-pretty text-grey-3">{body}</p>
     </>
   );
   const className =
@@ -77,26 +77,23 @@ function WorkRow({ place, title, body, href, external }) {
 function HomeIntro() {
   return (
     <>
-      <h1 className="max-w-160 pb-10 heading-7xl text-grey-5">
+      <h1 className="max-w-160 pb-10 heading-7xl text-balance text-grey-5">
         We are building options for the next economies
       </h1>
-      <p className="max-w-2xl p-3xl text-grey-6">
-        Dark Matter Labs is a not-for-profit lab. We work on what decides
-        whether a place can act on a crisis: who owns what, what the law allows,
-        and who pays.
+      <p className="max-w-2xl p-3xl text-pretty text-grey-6">
+        Dark Matter Labs designs and tests new ways to own, finance, and govern.
+        When a city wants to act on heat, flooding, or housing and finds it
+        cannot, the reason usually lies there.
       </p>
 
       <section className="pt-24">
         <Label>The work</Label>
-        <p className="max-w-2xl pb-10 p-3xl text-grey-1">
-          Each project starts with a goal you can say in one breath.
-        </p>
         <div className="border-b-[0.5px] border-[#353535]">
           {WORK.map((item) => (
             <WorkRow key={item.title} {...item} />
           ))}
         </div>
-        <p className="max-w-2xl pt-10 p-3xl text-grey-6">
+        <p className="max-w-2xl pt-10 p-3xl text-pretty text-grey-6">
           Each goal is real. It is also a way in. Underneath it we build the
           part that lasts: the agreements, finance, and permissions that let the
           same thing happen in the next place. That layer is rarely seen, but it
@@ -112,32 +109,32 @@ function HomeIntro() {
 
       <section className="pt-24">
         <Label>Options</Label>
-        <p className="max-w-2xl p-3xl text-grey-6">
+        <p className="max-w-2xl p-3xl text-pretty text-grey-6">
           We call each of these an option: an alternative a place can take up,
           adapt, and own. Some already work. Others are still questions.
         </p>
-        <p className="max-w-2xl pt-12 heading-5xl-Reg text-grey-5">
+        <p className="max-w-2xl pt-12 heading-5xl-Reg text-balance text-grey-5">
           What if a house could own itself, and stay affordable for good?
         </p>
-        <p className="max-w-2xl pt-10 heading-5xl-Reg text-grey-5">
+        <p className="max-w-2xl pt-10 heading-5xl-Reg text-balance text-grey-5">
           What if a river had a say in its own care?
         </p>
       </section>
 
       <section className="pt-24">
         <Label>Why options</Label>
-        <p className="max-w-2xl p-3xl text-grey-6">
+        <p className="max-w-2xl p-3xl text-pretty text-grey-6">
           The systems we rely on now fail together. A heatwave strains the power
           grid, and the outage closes hospitals in the middle of the crisis. A
           flood drives insurers out of a region, and house prices follow them
           down.
         </p>
-        <p className="max-w-2xl pt-10 p-3xl text-grey-6">
+        <p className="max-w-2xl pt-10 p-3xl text-pretty text-grey-6">
           What narrows first is the range of futures a place can still reach,
           and it narrows long before the damage shows. A coastal town can become
           uninsurable years before the flood arrives.
         </p>
-        <p className="max-w-2xl pt-10 p-3xl text-grey-1">
+        <p className="max-w-2xl pt-10 p-3xl text-pretty text-grey-1">
           An option keeps one of those futures within reach. That is why we
           build them, and why we publish them for any place to use.
         </p>
@@ -148,7 +145,7 @@ function HomeIntro() {
             href="https://optionality.darkmatterlabs.org/"
             target="_blank"
             rel="noopener"
-            className="text-[#737EA5] hover:cursor-crosshair"
+            className="whitespace-nowrap text-[#737EA5] hover:cursor-crosshair"
           >
             Read about xCO ↗
           </a>

@@ -282,9 +282,9 @@ hr {
     @apply mt-[300px];
   }
   .matrix-break {
-    /* +1422px: the intro above the Matrix grew by that much. Kept in step
+    /* +1356px: the intro above the Matrix grew by that much. Kept in step
        with `startSticky` in utils/constants.js; see the note there. */
-    @apply grid h-[calc(550vh+1422px)] grid-cols-1 justify-items-center;
+    @apply grid h-[calc(550vh+1356px)] grid-cols-1 justify-items-center;
   }
 
   .matrix-justify {

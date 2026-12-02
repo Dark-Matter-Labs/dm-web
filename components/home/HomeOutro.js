@@ -31,7 +31,7 @@ function HomeOutro({ team }) {
       <div className="matrix-justify relative col-span-7 sm:w-[690px]">
         <section>
           <Label>Who we are</Label>
-          <p className="max-w-2xl p-3xl text-grey-6">
+          <p className="max-w-2xl p-3xl text-pretty text-grey-6">
             {hasTeam
               ? `We are ${team.people} people in ${team.countries} countries. `
               : ''}
@@ -64,7 +64,7 @@ function HomeOutro({ team }) {
 
         <section className="pt-24">
           <Label>Where we are</Label>
-          <p className="max-w-2xl p-3xl text-grey-6">
+          <p className="max-w-2xl p-3xl text-pretty text-grey-6">
             Our legal entities are in Amsterdam, London, Malmö, and Pyeongtaek,
             and we share a studio in Berlin.
           </p>
@@ -89,7 +89,7 @@ function HomeOutro({ team }) {
         <hr className="mt-24 text-[#333333]" />
 
         <div className="pt-20 pb-60">
-          <h2 className="max-w-[22.8rem] pb-10 heading-7xl text-grey-5">
+          <h2 className="max-w-2xl pb-10 heading-7xl text-balance text-grey-5">
             Build this with us
           </h2>
           <div className="flex gap-8">
