@@ -153,7 +153,15 @@ function HomeIntro() {
       </section>
 
       <div className="pt-24">
-        <p className="heading-4xl text-grey-2">How we organise ↓</p>
+        <p className="relative heading-4xl text-grey-2">
+          How we organise
+          <span aria-hidden="true" className="matrix:hidden">
+            {' '}
+            ↓
+          </span>
+          {/* On desktop the arrow becomes a line down to the Matrix. */}
+          <span aria-hidden="true" className="matrix-thread" />
+        </p>
       </div>
     </>
   );

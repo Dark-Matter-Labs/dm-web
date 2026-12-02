@@ -274,6 +274,51 @@ hr {
   }
 }
 
+/* The line from "How we organise" down to the Matrix. 422px and -4px are
+ * measured, not chosen: on desktop the Matrix's left corner tile sits that far
+ * below and left of the line of text, and the two scroll together until the
+ * Matrix goes sticky. If the Matrix's position or transform changes,
+ * re-measure. Below 1210px the layout differs, so the text keeps its arrow. */
+.matrix-thread {
+  display: none;
+}
+
+@media (min-width: 1210px) {
+  .matrix-thread {
+    position: absolute;
+    top: 100%;
+    left: -4px;
+    display: block;
+    width: 1px;
+    height: 422px;
+    background-color: #595959;
+    transform-origin: top;
+    pointer-events: none;
+  }
+
+  /* Draws as you scroll, its tip held three-quarters of the way down the
+   * screen, so it reaches the tile as the Matrix arrives. Without support
+   * for scroll-driven animation, or with reduced motion, it is simply there. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .matrix-thread {
+        animation: matrix-thread-draw linear both;
+        animation-timeline: view(block 0% 25%);
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+}
+
+@keyframes matrix-thread-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
 @media (min-width: 810px) and (max-width: 1210px) {
   .t3 {
     @apply relative mt-[218rem];
