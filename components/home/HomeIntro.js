@@ -15,27 +15,28 @@ import Link from 'next/link';
 const WORK = [
   {
     place: 'Madrid',
-    title: 'Keeping Madrid liveable through extreme heat',
-    body: 'Heat risk in the city has no owner and no price. We are working to set up the shared governance, data, and finance a response needs.',
+    title: 'We’re keeping the city liveable through extreme heat',
+    body: 'Madrid 2050° develops ways to share governance, data, and financing options.',
     href: 'https://madrid2050degrees.com/en',
     external: true,
   },
   {
     place: 'Copenhagen',
-    title: 'Taking extraction out of construction',
-    body: 'Extraction Zero moves the built environment away from extractive practices, starting with an outcome accelerator in Copenhagen.',
+    title: 'We’re taking extraction out of construction',
+    body: 'Extraction Zero explores how developers can build homes while using fewer newly extracted materials.',
     href: '/initiatives/extraction-zero',
   },
   {
     place: 'Glasgow · Stuttgart · Seoul',
-    title: 'Funding trees as city infrastructure',
-    body: 'TreesAI helps cities and communities raise money for urban trees by treating them as infrastructure rather than a maintenance cost.',
+    // Only the Glasgow pilot was about raising money; Stuttgart and Seoul were risk scoring.
+    title: 'We’re treating trees as city infrastructure',
+    body: 'TreesAI helps cities raise money to plant, monitor, and maintain their urban trees.',
     href: '/initiatives/treesai',
   },
   {
     place: 'Netherlands',
-    title: 'Showing councils what the law already allows',
-    body: 'CircuLaw shows local governments which instruments in Dutch law they can already use to go circular.',
+    title: 'We’re helping councils cut waste and keep materials in use',
+    body: 'CircuLaw shows policymakers how they can use existing Dutch law.',
     href: '/initiatives/circulaw',
   },
 ];
@@ -81,9 +82,14 @@ function HomeIntro() {
         We are building options for the next economies
       </h1>
       <p className="max-w-2xl p-3xl text-pretty text-grey-6">
-        Dark Matter Labs designs and tests new ways to own, finance, and govern.
-        When a city wants to act on heat, flooding, or housing and finds it
-        cannot, the reason usually lies there.
+        When a city and its community struggle to respond to a heatwave,
+        flooding, or a housing crisis, they have to rethink who owns what, how
+        they raise and spend money, and who gets to make decisions.
+      </p>
+      <p className="max-w-2xl pt-10 p-3xl text-pretty text-grey-6">
+        At Dark Matter Labs, we research and design new ways to own, finance,
+        and govern, and work alongside cities and communities to test the
+        things we’ve built.
       </p>
 
       <section className="pt-24">
@@ -94,10 +100,10 @@ function HomeIntro() {
           ))}
         </div>
         <p className="max-w-2xl pt-10 p-3xl text-pretty text-grey-6">
-          Each goal is real. It is also a way in. Underneath it we build the
-          part that lasts: the agreements, finance, and permissions that let the
-          same thing happen in the next place. That layer is rarely seen, but it
-          decides what a place can do. It is the dark matter we are named after.
+          Every project begins with a goal that matters to a city or community.
+          Beneath it, we build the agreements, funding instruments, and
+          permissions that outlast the project. This is the dark matter, the
+          rarely seen layer that determines what a city can achieve.
         </p>
         <Link
           href="/feed"
