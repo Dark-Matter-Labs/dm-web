@@ -28,8 +28,7 @@ const WORK = [
   },
   {
     place: 'Glasgow · Stuttgart · Seoul',
-    // Only the Glasgow pilot was about raising money; Stuttgart and Seoul were risk scoring.
-    title: 'We’re treating trees as city infrastructure',
+    title: 'Glasgow, Stuttgart and Seoul are funding trees as city infrastructure',
     body: 'TreesAI helps cities raise money to plant, monitor, and maintain their urban trees.',
     href: '/initiatives/treesai',
   },

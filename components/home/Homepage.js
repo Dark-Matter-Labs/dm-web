@@ -1892,7 +1892,7 @@ export default function Homepage({ units, team, projects }) {
             style={{
               opacity: sideMatrixOpacityInterpolate(),
             }}
-            className="mt-[2765px]"
+            className="mt-[2799px]"
           >
             <h2 className="pb-2 heading-4xl text-grey-3">Matrix</h2>
             <p className="max-w-[380px] p-xl-regular text-grey-3">
