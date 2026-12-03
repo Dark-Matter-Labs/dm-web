@@ -35,6 +35,20 @@ function HomeOutro({ team }) {
             {hasTeam
               ? `We are ${team.people} people in ${team.countries} countries. `
               : ''}
+            Our legal entities are in Amsterdam, London, Malmö, and Pyeongtaek,
+            and we share a studio in Berlin.
+          </p>
+          {team?.cities?.length > 0 && (
+            <>
+              <p className="max-w-2xl pt-10 p-xl-regular text-grey-3">
+                Our people live in
+              </p>
+              <p className="max-w-2xl pt-3 p-xl-regular text-grey-1">
+                {team.cities.join(' · ')}
+              </p>
+            </>
+          )}
+          <p className="max-w-2xl pt-10 p-3xl text-pretty text-grey-6">
             We publish our work in the open, under a licence that lets anyone
             reuse it, and credit the people it came from.
           </p>
@@ -51,6 +65,9 @@ function HomeOutro({ team }) {
             >
               How we credit →
             </Link>
+            <Link href="/contact" className={linkClass}>
+              Addresses and partners →
+            </Link>
             <a
               href="https://provocations.darkmatterlabs.org/"
               target="_blank"
@@ -62,35 +79,11 @@ function HomeOutro({ team }) {
           </p>
         </section>
 
-        <section className="pt-24">
-          <Label>Where we are</Label>
-          <p className="max-w-2xl p-3xl text-pretty text-grey-6">
-            Our legal entities are in Amsterdam, London, Malmö, and Pyeongtaek,
-            and we share a studio in Berlin.
-          </p>
-          {team?.cities?.length > 0 && (
-            <>
-              <p className="max-w-2xl pt-10 p-xl-regular text-grey-3">
-                Our people live in
-              </p>
-              <p className="max-w-2xl pt-3 p-xl-regular text-grey-1">
-                {team.cities.join(' · ')}
-              </p>
-            </>
-          )}
-          <Link
-            href="/contact"
-            className={`mt-8 inline-block p-xl-regular ${linkClass}`}
-          >
-            Addresses and partners →
-          </Link>
-        </section>
-
         <hr className="mt-24 text-[#333333]" />
 
         <div className="pt-20 pb-60">
           <h2 className="max-w-2xl pb-10 heading-7xl text-balance text-grey-5">
-            Build this with us
+            Build options with us
           </h2>
           <div className="flex gap-8">
             <DMButton internal href="/contact">

@@ -16,7 +16,7 @@ const WORK = [
   {
     place: 'Madrid',
     title: 'We’re keeping the city liveable through extreme heat',
-    body: 'Madrid 2050° develops ways to share governance, data, and financing options.',
+    body: 'Madrid 2050° develops ways for local partners to share data, make decisions together, and fund work to cool the city.',
     href: 'https://madrid2050degrees.com/en',
     external: true,
   },
@@ -35,8 +35,8 @@ const WORK = [
   },
   {
     place: 'Netherlands',
-    title: 'We’re helping councils cut waste and keep materials in use',
-    body: 'CircuLaw shows policymakers how they can use existing Dutch law.',
+    title: 'We’re helping cities cut waste and reuse materials',
+    body: 'CircuLaw shows policymakers how to use existing Dutch law to encourage timber construction and keep wind turbine materials in use.',
     href: '/initiatives/circulaw',
   },
 ];
@@ -79,7 +79,7 @@ function HomeIntro() {
   return (
     <>
       <h1 className="max-w-160 pb-10 heading-7xl text-balance text-grey-5">
-        We are building options for the next economies
+        We are building options
       </h1>
       <p className="max-w-2xl p-3xl text-pretty text-grey-6">
         When a city and its community struggle to respond to a heatwave,
@@ -89,7 +89,7 @@ function HomeIntro() {
       <p className="max-w-2xl pt-10 p-3xl text-pretty text-grey-6">
         At Dark Matter Labs, we research and design new ways to own, finance,
         and govern, and work alongside cities and communities to test the
-        things we’ve built.
+        things we build.
       </p>
 
       <section className="pt-24">
@@ -99,12 +99,6 @@ function HomeIntro() {
             <WorkRow key={item.title} {...item} />
           ))}
         </div>
-        <p className="max-w-2xl pt-10 p-3xl text-pretty text-grey-6">
-          Every project begins with a goal that matters to a city or community.
-          Beneath it, we build the agreements, funding instruments, and
-          permissions that outlast the project. This is the dark matter, the
-          rarely seen layer that determines what a city can achieve.
-        </p>
         <Link
           href="/feed"
           className="mt-8 inline-block p-xl-regular text-[#737EA5] hover:cursor-crosshair"
@@ -116,45 +110,25 @@ function HomeIntro() {
       <section className="pt-24">
         <Label>Options</Label>
         <p className="max-w-2xl p-3xl text-pretty text-grey-6">
-          We call each of these an option: an alternative a place can take up,
-          adapt, and own. Some already work. Others are still questions.
+          Every project begins with a goal that matters to a city or community.
+          Beneath it, we build the agreements, funding instruments, and
+          permissioning models that outlast the project. This is the dark
+          matter, the rarely seen layer that determines what a city can achieve.
+        </p>
+        <p className="max-w-2xl pt-10 p-3xl text-pretty text-grey-6">
+          We build these options to keep more liveable and equitable futures
+          within reach. We publish our work so other cities and communities can
+          use or adapt it.
+        </p>
+        <p className="max-w-2xl pt-10 p-3xl text-pretty text-grey-1">
+          Some options are ready to put into practice. Others begin with a
+          question.
         </p>
         <p className="max-w-2xl pt-12 heading-5xl-Reg text-balance text-grey-5">
-          What if a house could own itself, and stay affordable for good?
+          What if a house could own itself and stay affordable for good?
         </p>
         <p className="max-w-2xl pt-10 heading-5xl-Reg text-balance text-grey-5">
           What if a river had a say in its own care?
-        </p>
-      </section>
-
-      <section className="pt-24">
-        <Label>Why options</Label>
-        <p className="max-w-2xl p-3xl text-pretty text-grey-6">
-          The systems we rely on now fail together. A heatwave strains the power
-          grid, and the outage closes hospitals in the middle of the crisis. A
-          flood drives insurers out of a region, and house prices follow them
-          down.
-        </p>
-        <p className="max-w-2xl pt-10 p-3xl text-pretty text-grey-6">
-          What narrows first is the range of futures a place can still reach,
-          and it narrows long before the damage shows. A coastal town can become
-          uninsurable years before the flood arrives.
-        </p>
-        <p className="max-w-2xl pt-10 p-3xl text-pretty text-grey-1">
-          An option keeps one of those futures within reach. That is why we
-          build them, and why we publish them for any place to use.
-        </p>
-        <p className="max-w-2xl pt-10 p-xl-regular text-grey-3">
-          More of our work now runs under Expanding Civilizational Optionality,
-          or xCO.{' '}
-          <a
-            href="https://optionality.darkmatterlabs.org/"
-            target="_blank"
-            rel="noopener"
-            className="whitespace-nowrap text-[#737EA5] hover:cursor-crosshair"
-          >
-            Read about xCO ↗
-          </a>
         </p>
       </section>
 

@@ -8,6 +8,6 @@
 // move this, the side panel's first margin in Homepage.js, and the
 // 810-1210px `.matrix-break` height in global.css by the same amount.
 // The intro's height is width-independent on desktop: its column is a fixed
-// 690px. Measured 2362px tall, Matrix top 2573px, with the current copy.
-export const startSticky = 2497;
+// 690px. Measured 1930px tall, Matrix top 2141px, with the current copy.
+export const startSticky = 2065;
 export const step = 600;
