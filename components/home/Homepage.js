@@ -15,11 +15,12 @@ import StudioInitiative from '@/components/StudioInitiative';
 import StudioLabInitiative from '@/components/StudioLabInitiative';
 import Popup from '@/components/Popup';
 import DomainPopup from '@/components/DomainPopup';
-import Contexts from '@/components/Contexts';
-import Paradigms from '@/components/Paradigms';
+import HomeIntro from '@/components/home/HomeIntro';
+import HomeOutro from '@/components/home/HomeOutro';
 import MatrixGrid from '@/components/home/MatrixGrid';
 import { ArcColumn, StudioRow } from '@/components/home/UnitTiles';
 import UnitPopups from '@/components/home/UnitPopups';
+import ProjectPopups from '@/components/home/ProjectPopups';
 
 import labsOverlay from '@/images/labs.svg';
 import arcsOverlay from '@/images/arcs.svg';
@@ -51,7 +52,7 @@ function classNames(...classes) {
 // Frozen empty array so the initial active-set keeps a stable identity.
 const EMPTY_ACTIVE = [];
 
-export default function Homepage({ units }) {
+export default function Homepage({ units, team, projects }) {
   // Codes of the units currently lit up. Replaces 21 separate booleans;
   // some cells activate two or three at once, so the setters below compose
   // through functional updates rather than overwriting each other.
@@ -92,35 +93,6 @@ export default function Homepage({ units }) {
   );
 
   const closePopup = useCallback(() => setOpenPopup(null), []);
-
-  // Paradigms renders 434 lines of static prose and takes 17 popup setters.
-  // Built inline as `openPopupFor('NE')` they were fresh closures on every
-  // render, so wrapping Paradigms in memo() would never have hit. Built once
-  // here, its props are referentially stable and it renders once rather than
-  // on every scroll tick.
-  const paradigmSetters = useMemo(
-    () =>
-      Object.freeze({
-        setOpenNE: openPopupFor('NE'),
-        setOpenRC: openPopupFor('RC'),
-        setOpenSM: openPopupFor('RI'),
-        setOpenRE: openPopupFor('RF'),
-        setOpenCT: openPopupFor('CT'),
-        setOpenPC: openPopupFor('PC'),
-        setOpenPB: openPopupFor('PB'),
-        setOpenBR: openPopupFor('BR'),
-        setOpenCD: openPopupFor('CD'),
-        setOpenQD: openPopupFor('SD'),
-        setOpenETC: openPopupFor('NF'),
-        setOpenOD: openPopupFor('OD'),
-        setOpenBE: openPopupFor('BE'),
-        setOpenSG: openPopupFor('7G'),
-        setOpenCS: openPopupFor('CS'),
-        setOpenM0: openPopupFor('X0'),
-        setOpenNZ: openPopupFor('NZC'),
-      }),
-    [openPopupFor],
-  );
 
   const [scrollFraction, setScrollFraction] = useState();
 
@@ -1008,6 +980,11 @@ export default function Homepage({ units }) {
   return (
     <div>
       <UnitPopups units={units} openPopup={openPopup} closePopup={closePopup} />
+      <ProjectPopups
+        projects={projects}
+        openPopup={openPopup}
+        closePopup={closePopup}
+      />
 
       <Popup
         type="project"
@@ -1915,7 +1892,7 @@ export default function Homepage({ units }) {
             style={{
               opacity: sideMatrixOpacityInterpolate(),
             }}
-            className="mt-[1800px]"
+            className="mt-[2799px]"
           >
             <h2 className="pb-2 heading-4xl text-grey-3">Matrix</h2>
             <p className="max-w-[380px] p-xl-regular text-grey-3">
@@ -2064,81 +2041,7 @@ export default function Homepage({ units }) {
         </div>
         <div className={`matrix-justify relative col-span-7 sm:w-[690px]`}>
           <div id="real" className="">
-            <h1 className="max-w-160 pb-10 heading-7xl text-grey-5">
-              We are building options for the next economies
-            </h1>
-            <p className="max-w-2xl p-3xl text-grey-6">
-              At Dark Matter Labs, we view the interconnected crises of our time
-              as symptoms of a deeper, structural miscoding of our economic
-              systems. We understand these codes to be physical (e.g.
-              biodiversity, energy, labour and materials), structural (e.g.
-              money creation, embedded inequality and private property rights)
-              and psychological (e.g. failure of the imagination). 
-            </p>
-
-            <p className="max-w-2xl pt-10 p-3xl text-grey-6">
-              Recognising the complex, entangled reality of living systems, we
-              are exploring alternative pathways for organising society and
-              stewarding the shared planetary commons. Our working hypothesis is
-              that these pathways must be rooted in a radical reframing of our
-              relationship to everything; from technology and money to land and
-              the other-than-human world. We are framing this transformation as
-              a shift towards{' '}
-              <span
-                className="underline hover:cursor-crosshair"
-                onClick={() => openPopupFor('LEE')(true)}
-              >
-                Life-Ennobling Economies.
-              </span>
-            </p>
-
-            <h2 className="pt-20 heading-4xl text-grey-1">
-              Economic options are bold directional aspirations
-            </h2>
-            <p className="pt-8 p-3xl text-grey-6">
-              What would it mean to align societal ambition to the magnitude of
-              the transformation that is required? We cannot be sure how the
-              future will play out or the specific infrastructures that will be
-              required. However, we can build towards a range of economic
-              options that are likely to be needed. We are imagining new
-              investment opportunities for{' '}
-              <span
-                className="underline hover:cursor-crosshair"
-                onClick={() => openPopupFor('CTC')(true)}
-              >
-                city-scale tree canopies
-              </span>
-              , community endowments and{' '}
-              <span
-                className="underline hover:cursor-crosshair"
-                onClick={() => openPopupFor('RBF')(true)}
-              >
-                resilient bioregional food systems
-              </span>
-              . We envisage that the electrification of transport networks, the
-              mental health of communities and the{' '}
-              <span
-                className="underline hover:cursor-crosshair"
-                onClick={() => openPopupFor('CIC')(true)}
-              >
-                collective intelligence of cities
-              </span>{' '}
-              will become recognisable assets, understood as commitments to a
-              regenerative future. We are also considering what might be
-              unleashed if houses were self-owning and affordable in perpetuity.
-              Or if rivers could express their need for care. We believe all
-              these things are both possible and necessary. These are bold
-              aspirations and will only be achieved by a collective movement of
-              diverse communities and unusual allies. This is a story of
-              practical reimagining that we are excited to put our energy
-              behind.
-            </p>
-
-            <div className="pt-10">
-              <p className="heading-4xl text-grey-2">
-                How do we structure our response? ↓
-              </p>
-            </div>
+            <HomeIntro />
           </div>
 
           <div className="block sm:hidden">
@@ -3264,21 +3167,7 @@ export default function Homepage({ units }) {
         }}
         className={`context-margin mobile-always-visible relative flex justify-center matrix:grid matrix:grid-cols-12`}
       >
-        <Contexts />
-      </animated.div>
-
-      <animated.div
-        style={{
-          opacity: scrollYProgress.to(() =>
-            divOpacityInterpolate(
-              startSticky + step * 8 + 400,
-              startSticky + step * 8 + 700,
-            ),
-          ),
-        }}
-        className={`mobile-always-visible relative flex justify-center matrix:grid matrix:grid-cols-12`}
-      >
-        <Paradigms {...paradigmSetters} />
+        <HomeOutro team={team} />
       </animated.div>
     </div>
   );
