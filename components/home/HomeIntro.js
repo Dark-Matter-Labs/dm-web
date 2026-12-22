@@ -28,7 +28,8 @@ const WORK = [
   },
   {
     place: 'Glasgow · Stuttgart · Seoul',
-    title: 'Glasgow, Stuttgart and Seoul are funding trees as city infrastructure',
+    title:
+      'Glasgow, Stuttgart and Seoul are funding trees as city infrastructure',
     body: 'TreesAI helps cities raise money to plant, monitor, and maintain their urban trees.',
     href: '/initiatives/treesai',
   },
@@ -87,8 +88,8 @@ function HomeIntro() {
       </p>
       <p className="max-w-2xl pt-10 p-3xl text-pretty text-grey-6">
         At Dark Matter Labs, we research and design new ways to own, finance,
-        and govern, and work alongside cities and communities to test the
-        things we build.
+        and govern, and work alongside cities and communities to test the things
+        we build.
       </p>
 
       <section className="pt-24">
