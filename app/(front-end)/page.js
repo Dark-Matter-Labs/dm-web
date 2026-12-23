@@ -1,4 +1,7 @@
 import { getUnits } from '@/sanity/lib/units';
+import { getTeamPlaces } from '@/sanity/lib/team';
+import { getMatrixProjects } from '@/sanity/lib/matrix-projects';
+import { MATRIX_FEED_KEYS } from '@/components/home/matrix-layout';
 import Homepage from '@/components/home/Homepage';
 import ScrollDepth from '@/components/ScrollDepth';
 
@@ -8,13 +11,16 @@ import ScrollDepth from '@/components/ScrollDepth';
  * component.
  */
 export default async function Page() {
-  const units = await getUnits();
+  const [units, team, projects] = await Promise.all([
+    getUnits(),
+    getTeamPlaces(),
+    getMatrixProjects(MATRIX_FEED_KEYS),
+  ]);
   return (
     <>
-      <Homepage units={units} />
-      {/* Reports scroll depth to Simple Analytics. The homepage carries
-          ~1,700 words before anything clickable and nothing currently
-          measures whether visitors reach it. */}
+      <Homepage units={units} team={team} projects={projects} />
+      {/* Reports scroll depth to Simple Analytics, so we can see whether
+          visitors reach the Matrix and what comes after it. */}
       <ScrollDepth prefix="home" />
     </>
   );
